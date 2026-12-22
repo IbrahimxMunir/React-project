@@ -1,17 +1,20 @@
 import React, { useState } from 'react'
 import { useTode } from '../Contexts'
 
-function todoForm() {
+function TodoForm() {
     const [todo, setTodo] = useState("")
 
     const {addTodo} = useTode()
 
-    const add =(e)=>{
-        e.preventDefault()
-        if(!todo) return
-        addTodo({todo, completed: false})
+    const add = (e) => {
+    e.preventDefault()
 
-    }
+    if (!todo.trim()) return
+
+    addTodo({ todo, completed: false })
+
+    setTodo("")
+}
   return (
     <form onSubmit={add}  className="flex">
           <input
@@ -28,4 +31,4 @@ function todoForm() {
   )
 }
 
-export default todoForm
+export default TodoForm
